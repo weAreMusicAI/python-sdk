@@ -245,7 +245,9 @@ class MusicAiClient:
         return download_result
 
     def download_file(self, url, file_destination, timeout=_UNSET):
-        os.makedirs(os.path.dirname(file_destination), exist_ok=True)
+        directory = os.path.dirname(file_destination)
+        if directory:
+            os.makedirs(directory, exist_ok=True)
         response = self._request("get", url, timeout=timeout)
         if response.status_code // 100 != 2:
             raise HTTPError(
